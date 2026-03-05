@@ -1,85 +1,167 @@
-.dashboard-wrapper {
-    display: flex;
-    min-height: 100vh;
-    background-color: #f4f7fe;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000; /* Prevents white flash on load */
+}
+
+:root {
+  --neon-cyan: #00f2ff;
+  --neon-glow: rgba(0, 242, 255, 0.4);
+  --bg-dark: #0d0d0d;
+  --glass-white: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.1);
+}
+
+/* 3. MAIN WRAPPER - Anchored to edges */
+.system-dashboard-wrapper {
+  display: flex;
+  position: fixed; /* Locks to viewport */
+  top: 0;
+  left: 0;
+  width: 100vw;   
+  height: 100vh;  
+  background: radial-gradient(circle at top left, #1a1025 0%, #0d0d0d 60%, #051a1a 100%);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  margin: 0;
+}
+
+/* 4. SIDEBAR STYLING */
+.system-sidebar {
+  width: 280px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px;
+  transition: width 0.3s ease;
+  flex-shrink: 0; /* Prevents sidebar from squishing */
+}
+
+/* 5. RESPONSIVE SIDEBAR */
+@media (max-width: 1024px) {
+  .system-sidebar {
+    width: 80px; 
+    padding: 40px 10px;
   }
-  
-  /* Sidebar Styling */
-  .sidebar {
-    width: 250px;
-    background-color: #1a1c23;
-    color: white;
-    padding: 20px;
+  .sidebar-brand span, .nav-link {
+    display: none; 
   }
-  
-  .sidebar-header h3 {
-    color: #764ba2;
-    margin-bottom: 40px;
-    text-align: center;
+}
+
+@media (max-width: 600px) {
+  .system-sidebar {
+    display: none; 
   }
-  
-  .nav-links {
-    list-style: none;
-    padding: 0;
+}
+
+/* 6. MAIN CONTENT */
+.system-content { 
+  flex: 1; 
+  padding: clamp(20px, 5vw, 40px);
+  overflow-y: auto; 
+  display: flex;
+  flex-direction: column;
+}
+
+.system-header h1 { 
+  font-size: clamp(1.2rem, 3vw, 1.8rem); 
+  letter-spacing: 2px; 
+  font-weight: 900; 
+  margin-top: 0;
+}
+
+/* 7. RESPONSIVE GRIDS */
+.neon-stats-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+  gap: 20px; 
+  margin: 30px 0;
+}
+
+.analytics-layout { 
+  display: grid; 
+  grid-template-columns: 2fr 1fr; 
+  gap: 20px; 
+}
+
+@media (max-width: 900px) {
+  .analytics-layout {
+    grid-template-columns: 1fr;
   }
-  
-  .nav-links li {
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  
-  .nav-links li:hover, .nav-links li.active {
-    background-color: #764ba2;
-  }
-  
-  /* Content Styling */
-  .main-content {
-    flex: 1;
-    padding: 30px;
-  }
-  
-  .content-header {
-    margin-bottom: 30px;
-  }
-  
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin-bottom: 40px;
-  }
-  
-  .stat-card {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  }
-  
-  .stat-icon {
-    font-size: 2rem;
-    margin-right: 15px;
-  }
-  
-  .stat-info p {
-    margin: 0;
-    color: #777;
-    font-size: 0.9rem;
-  }
-  
-  .stat-info h2 {
-    margin: 5px 0 0 0;
-    color: #333;
-  }
-  
-  .recent-activity {
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  }
+}
+
+/* 8. UI COMPONENTS */
+.glass-tile {
+  background: var(--glass-white);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 25px;
+  position: relative;
+}
+
+.neon-square {
+  width: 40px; 
+  height: 40px;
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 15px var(--neon-glow);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  color: var(--neon-cyan); 
+  font-weight: bold; 
+  flex-shrink: 0;
+}
+
+.sidebar-brand { display: flex; align-items: center; font-weight: 800; letter-spacing: 3px; margin-bottom: 50px; }
+.nav-link { padding: 15px; margin-bottom: 10px; cursor: pointer; color: #666; font-size: 0.8rem; font-weight: 700; transition: 0.3s; }
+.nav-link.active, .nav-link:hover { color: white; background: linear-gradient(90deg, rgba(0, 242, 255, 0.1), transparent); border-left: 3px solid var(--neon-cyan); }
+.system-status-pill { font-size: 0.7rem; color: var(--neon-cyan); font-family: monospace; margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+
+.pulse-dot { 
+  width: 8px; 
+  height: 8px; 
+  background: var(--neon-cyan); 
+  border-radius: 50%; 
+  box-shadow: 0 0 10px var(--neon-cyan); 
+  animation: pulse 2s infinite; 
+}
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+.tile-label { color: #888; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 10px; }
+.tile-main h3 { font-size: 1.8rem; font-weight: 300; margin: 0; }
+.glow-line { height: 2px; width: 40px; background: var(--neon-cyan); box-shadow: 0 0 10px var(--neon-cyan); margin-top: 15px; }
+.trend-indicator.up { color: #00ff88; font-size: 0.7rem; }
+.trend-indicator.down { color: #ff4466; font-size: 0.7rem; }
+.txt-cyan { color: var(--neon-cyan); text-shadow: 0 0 5px var(--neon-glow); }
+.log-entry { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; display: flex; justify-content: space-between; }
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Adds consistent spacing since labels are gone */
+  margin-top: 20px;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-glass);
+}
+.user-meta .name {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: white;
+  margin: 0;
+  font-size: 0.9rem;
+}

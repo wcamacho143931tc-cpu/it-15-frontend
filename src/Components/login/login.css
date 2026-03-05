@@ -1,162 +1,158 @@
-/* Container with smooth dark background */
-.futuristic-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    width: 100vw;
-    background: #0a0a0c;
-    margin: 0;
-    overflow: hidden;
-    position: relative;
-    font-family: 'Inter', sans-serif;
-  }
-  
-  /* Smooth background color blobs */
-  .blob {
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    filter: blur(100px);
-    opacity: 0.3;
-    z-index: 1;
-  }
-  .blob-purple { background: #9d50bb; top: -100px; left: -100px; }
-  .blob-blue { background: #00d2ff; bottom: -100px; right: -100px; }
-  
-  /* The Glassmorphism Card */
-  .glass-login-card {
-    position: relative;
-    z-index: 10;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 30px;
-    padding: 60px 40px;
-    width: 100%;
-    max-width: 420px;
-    text-align: center;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-  }
-  
-  .neon-circle {
-    width: 45px;
-    height: 45px;
-    border: 2px solid #00d2ff;
-    color: #00d2ff;
-    margin: 0 auto 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-    box-shadow: 0 0 15px #00d2ff;
-  }
-  
-  .login-header h1 {
-    color: #fff;
-    letter-spacing: 6px;
-    margin: 0;
-    font-size: 24px;
-  }
-  
-  .subtitle {
-    color: #00d2ff;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-top: 5px;
-    margin-bottom: 40px;
-  }
-  
-  /* Futuristic Inputs */
-  .input-field {
-    position: relative;
-    margin-bottom: 35px;
-  }
-  
-  .input-field input {
-    width: 100%;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 10px 0;
-    color: #fff;
-    font-size: 16px;
-    outline: none;
-  }
-  
-  .input-field label {
-    position: absolute;
-    left: 0;
-    top: 10px;
-    color: rgba(255, 255, 255, 0.5);
-    transition: 0.3s;
-    pointer-events: none;
-    font-size: 12px;
-  }
-  
-  .input-field input:focus ~ label,
-  .input-field input:not(:placeholder-shown) ~ label {
-    top: -20px;
-    font-size: 10px;
-    color: #00d2ff;
-  }
-  
-  .indicator {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    width: 0;
-    background: #00d2ff;
-    transition: 0.4s;
-  }
-  
-  .input-field input:focus ~ .indicator { width: 100%; }
-  
-  /* Buttons */
-  .action-btn {
-    width: 100%;
-    padding: 15px;
-    background: transparent;
-    border: 1px solid #00d2ff;
-    color: #00d2ff;
-    font-weight: bold;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s;
-  }
-  
-  .action-btn:hover {
-    background: #00d2ff;
-    color: #000;
-    box-shadow: 0 0 20px #00d2ff;
-  }
-  
-  /* GOOGLE LOGO FIX */
-  .google-link-btn {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #fff;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 11px;
-    cursor: pointer;
-    border-radius: 8px;
-    margin-top: 20px;
-  }
-  
-  .google-link-btn img {
-    width: 18px !important; /* Forces the logo to stay small */
-    height: 18px !important;
-  }
-  
-  .divider {
-    margin: 25px 0 5px;
-    color: rgba(255, 255, 255, 0.3);
-    font-size: 10px;
-  }
+/* 1. GLOBAL RESET - Critical for removing the blank space on the right/left */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* 2. MAIN WRAPPER - Ensures full display coverage */
+.login-page-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at center, #1a1025 0%, #0d0d0d 60%, #051a1a 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 3. GLASS CARD */
+.glass-login-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 50px 40px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.neon-circle {
+  width: 45px;
+  height: 45px;
+  border: 2px solid #00d2ff;
+  color: #00d2ff;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 0 15px #00d2ff;
+}
+
+.login-header h1 {
+  color: #fff;
+  letter-spacing: 5px;
+  margin: 0;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: #00d2ff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+  margin-bottom: 40px;
+}
+
+/* 4. INPUT FIELDS */
+.input-field {
+  position: relative;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.input-field input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 0;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.input-field label {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: 0.3s;
+  pointer-events: none;
+  font-size: 12px;
+}
+
+.input-field input:focus ~ label,
+.input-field input:not(:placeholder-shown) ~ label {
+  top: -20px;
+  font-size: 10px;
+  color: #00d2ff;
+}
+
+/* 5. GOOGLE LOGO FIX - This makes it formal and small */
+.google-link-btn {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.google-link-btn img {
+  width: 18px !important; /* Forces the logo to stay formal and small */
+  height: 18px !important;
+  object-fit: contain;
+}
+
+/* 6. BUTTONS */
+.action-btn {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 1px solid #00d2ff;
+  color: #00d2ff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.action-btn:hover {
+  background: #00d2ff;
+  color: #000;
+  box-shadow: 0 0 20px #00d2ff;
+}
+
+.divider {
+  margin: 25px 0 10px;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 10px;
+}

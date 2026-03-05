@@ -1,60 +1,39 @@
-import React, { useState } from 'react';
-import './Login.css';
+import React from 'react';
+import './login.css';
 
 const Login = () => {
-  const [email, setEmail] = useState('');
-
   return (
-    <div className="futuristic-container">
-      {/* Background blobs for the smooth, glowing effect */}
-      <div className="blob blob-purple"></div>
-      <div className="blob blob-blue"></div>
-
+    <div className="login-page-wrapper">
       <div className="glass-login-card">
-        <div className="login-header">
-          <div className="neon-circle">V</div>
+        <div className="neon-circle">W</div>
+        
+        <header className="login-header">
           <h1>SYSTEM LOGIN</h1>
           <p className="subtitle">Authentication Required // Level 01</p>
-        </div>
+        </header>
 
-        <form className="cyber-form">
+        <form className="login-form">
           <div className="input-field">
-            <input 
-              type="email" 
-              required 
-              placeholder=" " 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <label>IDENTIFIER</label>
+            <input type="email" required placeholder=" " />
+            <label>Email</label>
             <div className="indicator"></div>
           </div>
 
           <div className="input-field">
             <input type="password" required placeholder=" " />
-            <label>ACCESS_CODE</label>
+            <label>Password</label>
             <div className="indicator"></div>
           </div>
 
-          <button type="submit" className="action-btn">
-            INITIALIZE
-          </button>
+          <button type="submit" className="action-btn">Login</button>
         </form>
 
-        <div className="divider">
-          <span>OR</span>
-        </div>
+        <div className="divider">OR</div>
 
-        {/* Scaled Google Button to fix the 'giant logo' issue */}
         <button className="google-link-btn">
-          <img 
-            src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" 
-            alt="G" 
-          />
-          SECURE LINK WITH GOOGLE
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google Logo" />
+          <span>SECURE LINK WITH GOOGLE</span>
         </button>
-
-        <div className="scanline"></div>
       </div>
     </div>
   );
